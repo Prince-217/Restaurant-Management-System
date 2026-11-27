@@ -1,0 +1,41 @@
+<% const c = locals.counts || {}; const recent = (locals.orders || []).slice(0, 5); %>
+<section data-panel="overview" class="hidden">
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5 mb-8">
+    <% [
+      { label: "Orders", value: c.orders, tab: "orders" },
+      { label: "Restaurants", value: c.restaurants, tab: "restaurants" },
+      { label: "Food items", value: c.foods, tab: "foods" },
+      { label: "Customers", value: c.customers, tab: "customers" },
+      { label: "Delivery partners", value: c.partners, tab: "partners" }
+    ].forEach((card) => { %>
+      <a href="#<%= card.tab %>" data-tab="<%= card.tab %>" class="block rounded-lg bg-white p-5 shadow hover:shadow-md">
+        <p class="text-sm text-gray-500"><%= card.label %></p>
+        <p class="text-3xl font-bold"><%= card.value || 0 %></p>
+      </a>
+    <% }) %>
+  </div>
+
+  <div class="rounded-lg bg-white shadow">
+    <div class="flex items-center justify-between p-4 border-b">
+      <h2 class="font-bold">Recent orders</h2>
+      <a href="#orders" data-tab="orders" class="text-sm text-orange-700">View all</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-600">
+        <thead class="bg-gray-50 text-gray-700"><tr><th class="p-3">Customer</th><th class="p-3">Restaurant</th><th class="p-3">Total</th><th class="p-3">Status</th></tr></thead>
+        <tbody>
+          <% if (recent.length) { recent.forEach((o) => { %>
+            <tr class="border-b">
+              <td class="p-3"><%= o.customerId ? o.customerId.name : '—' %></td>
+              <td class="p-3"><%= o.restaurantId ? o.restaurantId.restaurantName : '—' %></td>
+              <td class="p-3">₹<%= Number(o.totalAmount).toFixed(2) %></td>
+              <td class="p-3"><%- include('../statusBadge', { status: o.status }) %></td>
+            </tr>
+          <% }) } else { %>
+            <tr><td colspan="4" class="p-4 text-center">No orders yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
