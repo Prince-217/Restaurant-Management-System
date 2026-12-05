@@ -1,3 +1,0 @@
-variables to add in dashboard controller :-
-
-locals {counts, user} (sidebar.ejs)
